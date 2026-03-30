@@ -1,4 +1,3 @@
-import java.util.Arrays;
 
 public class ListaComArray {
 
@@ -72,7 +71,11 @@ public class ListaComArray {
     }
 
     public Integer remove(int index) {
-        int deletado = array[index];
+        if (index < 0 || index >= counter) {
+            return null;
+        }
+
+        Integer deletado = array[index];
 
         for(int i = index; i < counter - 1; i++){
             array[i] = array[i + 1];
@@ -84,14 +87,20 @@ public class ListaComArray {
     }
 
     public boolean removeFirst(Integer element) {
-
+        for (int i = 0; i < counter; i++) {
+            if (array[i] != null && array[i].equals(element)) {
+                remove(i); 
+                return true;
+            }
+        }
         return false;
     }
 
     public Integer get(int index) {
-
-        return 1;
-
+        if (index < 0 || index >= counter) {
+            return null;
+        }
+        return array[index];
     }
 
     public void clear() {
@@ -103,7 +112,15 @@ public class ListaComArray {
     }
 
     public Integer set(int index, Integer element) {
-        return 1;
+        if (index < 0 || index >= counter) {
+            return null;
+        }
+
+        Integer antigo = array[index];
+
+        array[index] = element;
+
+        return antigo;
     }
 
     public int size() {
@@ -127,20 +144,39 @@ public class ListaComArray {
         return false;
     }
 
-    public int contains(Integer element) {
-        return 1;
+    public boolean contains(Integer element) {
+        for (int i = 0; i < counter; i++) {
+            if (array[i].equals(element)) {
+                return true;
+            }
+        }
+        return false;
     }
 
     public int indexOf(Integer element) {
-        return 1;
+        for (int i = 0; i < counter; i++) {
+            if (array[i].equals(element)) {
+                return i;
+            }
+        }
+        return -1;
     }
 
     public int lastIndexOf(Integer element) {
-        return 1;
+        for (int i = counter - 1; i >= 0; i--) {
+            if (array[i].equals(element)) {
+                return i;
+            }
+        }
+        return -1;
     }
 
     public Integer[] toArray() {
-        return new Integer[1];
+        Integer[] novoArray = new Integer[counter];
+        for (int i = 0; i < counter; i++) {
+            novoArray[i] = array[i];
+        }
+        return novoArray;
     }
 
     @Override
@@ -152,17 +188,12 @@ public class ListaComArray {
         StringBuilder sb = new StringBuilder();
         sb.append("[");
         for(int i = 0; i < counter; i++){
-            if(array[i] != null){
-                sb.append(array[i]);
-                if(array[i] < counter){
-                    sb.append(", ");
-                }
-                    
+            sb.append(array[i]);
+            if(i < counter - 1){ 
+                sb.append(", ");
             }
         }
-
         sb.append("]");
-
         System.out.println(sb);
         return sb.toString();
     }
